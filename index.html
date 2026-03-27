@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Brainrot Trading Chat</title>
+
+<style>
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+}
+
+#chat{
+width:60%;
+height:400px;
+background:#1e293b;
+margin:auto;
+overflow-y:scroll;
+padding:10px;
+border-radius:10px;
+}
+
+input{
+padding:10px;
+margin:5px;
+}
+
+button{
+padding:10px;
+background:#38bdf8;
+border:none;
+color:white;
+border-radius:5px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Brainrot Global Trading Chat</h1>
+
+<div id="chat"></div>
+
+<br>
+
+<input id="username" placeholder="Username">
+<input id="message" placeholder="Trade message">
+
+<button onclick="sendMessage()">Send</button>
+
+<script>
+
+function sendMessage(){
+
+let user = document.getElementById("username").value
+let msg = document.getElementById("message").value
+
+let chat = document.getElementById("chat")
+
+chat.innerHTML += "<p><b>"+user+"</b>: "+msg+"</p>"
+
+document.getElementById("message").value=""
+
+chat.scrollTop = chat.scrollHeight
+
+}
+
+</script>
+
+</body>
+</html>
